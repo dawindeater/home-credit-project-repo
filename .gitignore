@@ -1,0 +1,25 @@
+# Data (never commit; downloaded from Kaggle)
+data/*
+!data/README.md
+*.csv
+*.zip
+*.parquet
+*.xlsx
+
+# Power BI
+*.pbix
+*.pbit
+.pbi/
+
+# Python / Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
