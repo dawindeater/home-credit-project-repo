@@ -25,7 +25,7 @@ The project is built as a sequence of tasks, each with its own deliverable. Task
 | Task | Content | Status |
 |---|---|---|
 | 1 | Data understanding, business context, data dictionary, analysis questions | Done: [docs/Task1_tong-hop.md](docs/Task1_tong-hop.md) |
-| 2 | Data cleaning in Power Query and Python | Not started |
+| 2 | Data cleaning in Python and Power Query | Done: [docs/Task2_tong-hop.md](docs/Task2_tong-hop.md) |
 | 3 | SQL analysis | Not started |
 | 4–5 | Power BI data model and dashboard | Not started |
 | 6 | Data visualization | Not started |
@@ -40,6 +40,15 @@ Insights and results will be added to this README only after they are computed f
 - 21 columns selected and documented in a data dictionary; 9 analysis questions.
 - Full details (in Vietnamese): [docs/Task1_tong-hop.md](docs/Task1_tong-hop.md)
 
+## Task 2 summary
+
+- Cleaned `application_train`, `bureau` and `previous_application` in Python (pandas). No application was dropped: problem rows are flagged instead (e.g. `FLAG_DAYS_EMPLOYED_ANOM` for the 55,374 rows with `DAYS_EMPLOYED = 365243`), and missing values are not imputed with means.
+- Aggregated `bureau` and `previous_application` to one row per customer before joining, so the analysis table `customer_analytic` keeps 307,511 rows × 43 columns and the default rate stays at 8.07%.
+- Added derived columns: age band, credit/income and annuity/income ratios with quintile bands, flags for bureau history, bureau overdue and previously refused applications.
+- New finding: the sentinel `365243` also appears in five `DAYS_*` columns of `previous_application`.
+- Repeated the main steps in Power Query; all 6 reconciliation figures match Python. 9/9 automated data-quality checks pass.
+- Full details (in Vietnamese): [docs/Task2_tong-hop.md](docs/Task2_tong-hop.md)
+
 ## Limitations
 
 - No profit, LGD or loss data, so risk is measured by default rate only.
@@ -51,7 +60,8 @@ Insights and results will be added to this README only after they are computed f
 
 ```
 docs/          Task documents and images
-notebooks/     Google Colab / Jupyter notebook (Task 1 exploration)
+notebooks/     Google Colab / Jupyter notebook (Task 1 exploration, Task 2 cleaning)
+powerbi/       Power Query (M) code for Task 2 (.pbix not committed: it embeds the data)
 data/          Place Kaggle CSVs here (ignored by git)
 ```
 
@@ -59,4 +69,4 @@ data/          Place Kaggle CSVs here (ignored by git)
 
 1. Download the data (see `data/README.md`).
 2. Install dependencies: `pip install -r requirements.txt`.
-3. Open `notebooks/Home_Credit_DA_Project.ipynb`. It reads data from Google Drive (`/content/drive/MyDrive/home-credit/`); change the path if running locally.
+3. Open `notebooks/Home_Credit_DA_Project.ipynb`. It reads data from Google Drive (`/content/drive/MyDrive/home-credit/`); change the path if running locally. Task 2 writes the cleaned tables to `processed/` in the same folder (not committed).
