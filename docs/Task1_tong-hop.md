@@ -223,7 +223,7 @@ Cách đọc: tuổi cao hơn đi cùng TARGET thấp hơn, khớp với bảng 
 5. Tỷ lệ khoản vay / thu nhập phân biệt nhóm rủi ro tốt hơn số tiền tuyệt đối (vì tương quan của AMT_CREDIT, AMT_INCOME_TOTAL với TARGET đều nhỏ). → Kiểm chứng: default rate theo band tỷ lệ (KPI 3, 4).
 
 ### Ghi chú để sửa ở Task 2
-- Giá trị 365.243 ở `DAYS_EMPLOYED` (55.374 dòng, 18,0%): gắn cờ, không đưa vào tính trung bình.
+- Giá trị 365.243 ở `DAYS_EMPLOYED` (55.374 dòng, 18,0%): không xóa dòng; tạo cờ `FLAG_DAYS_EMPLOYED_ANOM = 1` để giữ thông tin nhóm, đồng thời thay 365.243 bằng NaN để không đưa vào tính trung bình.
 - Nhóm thiếu `OCCUPATION_TYPE` (31,3%): tách thành nhóm "không khai".
 - Nhóm quá nhỏ (Academic degree, XNA ở prev...): gộp hoặc bỏ qua khi tính KPI.
 
@@ -245,7 +245,7 @@ Phạm vi: các cột dùng cho 9 câu hỏi phân tích (xem mục 4). Kiểu d
 | application_train | AMT_CREDIT | Số tiền vay của hồ sơ hiện tại | Định lượng (tiền) | float64 | 0 | Không phát hiện vấn đề |
 | application_train | AMT_ANNUITY | Số tiền phải trả định kỳ của khoản vay | Định lượng (tiền) | float64 | 0,004 | Thiếu 12 dòng |
 | application_train | NAME_INCOME_TYPE | Nguồn thu nhập của khách (8 nhóm) | Danh nghĩa | object | 0 | Nhóm giá trị 365.243 ở DAYS_EMPLOYED gồm Pensioner (55.352) và Unemployed (22); có nhóm quá nhỏ (đã ghi ở 1.1) |
-| application_train | DAYS_EMPLOYED | Số ngày đã làm việc ở công việc hiện tại tính đến ngày nộp hồ sơ, ghi bằng số âm | Định lượng (ngày) | int64 | 0 | 55.374 dòng (18,0%) = 365.243, là mã đặc biệt, default rate nhóm này 5,4% so với 8,66% nhóm còn lại; gắn cờ ở Task 2 |
+| application_train | DAYS_EMPLOYED | Số ngày đã làm việc ở công việc hiện tại tính đến ngày nộp hồ sơ, ghi bằng số âm | Định lượng (ngày) | int64 | 0 | 55.374 dòng (18,0%) = 365.243, là mã đặc biệt, default rate nhóm này 5,4% so với 8,66% nhóm còn lại; ở Task 2: gắn cờ và thay bằng NaN, không xóa dòng |
 | application_train | ORGANIZATION_TYPE | Loại tổ chức nơi khách làm việc (58 giá trị) | Danh nghĩa | object | 0 | Giá trị XNA trùng với nhóm DAYS_EMPLOYED = 365.243 |
 | application_train | REGION_RATING_CLIENT | Xếp hạng khu vực khách sinh sống do Home Credit đánh giá (mức 1, 2, 3) | Thứ bậc | int64 | 0 | Lưu dạng số nhưng là xếp hạng, không dùng để tính trung bình |
 | bureau | SK_ID_BUREAU | Mã từng khoản vay của khách ở tổ chức tín dụng khác | Khóa (PK) | int64 | 0 | Duy nhất, 1.716.428 giá trị |
