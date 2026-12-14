@@ -57,7 +57,7 @@ Insights and results will be added to this README only after they are computed f
 - Overall default rate: 8.07% (24,825 of 307,511 applications). Default rate falls steadily with age, from 12.30% (25 and under) to 5.22% (over 55).
 - Higher-risk groups: applicants with an overdue loan at another lender (15.90%, lift 1.97, only 3,397 customers), previously refused applicants (10.32%, lift 1.28, 32.6% of applications) and applicants with no credit-bureau history (10.12%, lift 1.25, 14.3% of applications).
 - Credit-to-income does not increase risk steadily: the default rate peaks in the middle quintile (8.93%) and is lowest in the top quintile (7.25%).
-- SQL results match pandas on all reconciliation checks. The SQL Server import wizard silently dropped 224 cells (wrong `bit` type, zero values); this was caught by comparing NULL counts with known figures and fixed.
+- SQL results match pandas on all reconciliation checks. The SQL Server import wizard silently dropped 222 cells (wrong `bit` type, zero values); this was caught by comparing NULL counts with known figures and fixed.
 - Full details (in Vietnamese): [docs/Task3_tong-hop.md](docs/Task3_tong-hop.md)
 
 ## Task 4 summary
@@ -93,5 +93,5 @@ data/          Place Kaggle CSVs here (ignored by git)
 1. Download the data (see `data/README.md`).
 2. Install dependencies: `pip install -r requirements.txt`.
 3. Open `notebooks/Home_Credit_DA_Project.ipynb`. It reads data from Google Drive (`/content/drive/MyDrive/home-credit/`); change the path if running locally. Task 2 writes the cleaned tables to `processed/` in the same folder (not committed).
-4. Task 3: load `processed/*.csv` into SQL Server (database `HomeCredit`) and run the files in `sql/` in order, starting with `00_load_check.sql`.
+4. Task 3: load `processed/*.csv` into SQL Server (database `HomeCredit`) and run `sql/pre_task3.sql` (post-load checks and fixes) first, then `sql/task3.sql`.
 5. Task 4: open `powerbi/Task4/HomeCredit_Task4.pbip` in Power BI Desktop, set the `SqlServer` parameter if your server is not `localhost`, then Refresh.
