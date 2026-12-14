@@ -1,0 +1,82 @@
+// Task 4 - measure DAX (bảng _Measures), sinh cùng file Power BI project
+
+So ho so =
+// KPI 2: số hồ sơ (grain 1 dòng / hồ sơ)
+COUNTROWS(customer_analytic)
+
+So default =
+// KPI 1: số hồ sơ TARGET = 1
+SUM(customer_analytic[TARGET])
+
+Default rate =
+// KPI 1, 2
+DIVIDE([So default], [So ho so])
+
+Default rate tong =
+// mức chung toàn danh mục: bỏ mọi bộ lọc (cố định 8,07%)
+CALCULATE([Default rate], REMOVEFILTERS())
+
+Ty trong =
+// KPI 2: tỷ trọng trên toàn danh mục, để so với ngưỡng 10% của ma trận
+DIVIDE([So ho so], CALCULATE([So ho so], REMOVEFILTERS()))
+
+Lift =
+// KPI 2: default rate nhóm / default rate tổng
+DIVIDE([Default rate], [Default rate tong])
+
+Nhan ma tran =
+// Q6: nhãn ma trận quy mô x rủi ro, xét < 500 hồ sơ trước
+VAR n = [So ho so]
+VAR s = [Ty trong]
+VAR l = [Lift]
+RETURN
+    SWITCH(TRUE(),
+        ISBLANK(n), BLANK(),
+        n < 500, "Loại",
+        s >= 0.1 && l < 0.9, "Mở rộng",
+        s >= 0.1 && l > 1.1, "Siết thẩm định",
+        s < 0.1 && l < 0.9, "Thử nghiệm",
+        s < 0.1 && l > 1.1, "Theo dõi",
+        "Trung tính"
+    )
+
+Mau lift =
+// màu cảnh báo theo lift (cam > 1,1; xanh < 0,9; be trung tính)
+SWITCH(TRUE(), ISBLANK([Lift]), BLANK(), [Lift] > 1.1, "#E07A1F", [Lift] < 0.9, "#1F3A5F", "#C9B48C")
+
+Default rate khong bureau =
+// Q9: default rate nhóm không có bureau
+CALCULATE([Default rate], dim_bureau[FLAG_HAS_BUREAU] = 0)
+
+Ty le co bureau =
+// KPI 5: tỷ lệ hồ sơ có lịch sử bureau
+DIVIDE(CALCULATE([So ho so], customer_analytic[FLAG_HAS_BUREAU] = 1), [So ho so])
+
+Ty le tung bi tu choi =
+// KPI 6: tỷ lệ hồ sơ từng bị từ chối ở lần vay trước
+DIVIDE(CALCULATE([So ho so], customer_analytic[FLAG_EVER_REFUSED] = 1), [So ho so])
+
+Default rate qua han =
+// Q7: default rate nhóm có quá hạn bureau
+CALCULATE([Default rate], customer_analytic[FLAG_BUR_OVERDUE] = 1)
+
+Default rate tung tu choi =
+// KPI 6: default rate nhóm từng bị từ chối
+CALCULATE([Default rate], customer_analytic[FLAG_EVER_REFUSED] = 1)
+
+So ho so theo buoc =
+// phễu rủi ro: mỗi bước là tập con của bước trước
+SWITCH(SELECTEDVALUE(dim_step[BUOC]),
+    "Tổng hồ sơ", [So ho so],
+    "Có lịch sử bureau", CALCULATE([So ho so], customer_analytic[FLAG_HAS_BUREAU] = 1),
+    "Có quá hạn bureau", CALCULATE([So ho so], customer_analytic[FLAG_BUR_OVERDUE] = 1),
+    "Default trong nhóm quá hạn", CALCULATE([So default], customer_analytic[FLAG_BUR_OVERDUE] = 1)
+)
+
+Mau nen heat =
+// màu nền heatmap theo default rate (be -> xanh đậm)
+VAR d = [Default rate] RETURN SWITCH(TRUE(), ISBLANK(d), BLANK(), d >= 0.12, "#1F3A5F", d >= 0.10, "#36577F", d >= 0.085, "#6F8BAA", d >= 0.07, "#C9B48C", d >= 0.055, "#E3D5BA", "#F4EFE6")
+
+Mau chu heat =
+// chữ trắng trên nền đậm
+IF([Default rate] >= 0.085, "#FFFFFF", "#1F2A37")

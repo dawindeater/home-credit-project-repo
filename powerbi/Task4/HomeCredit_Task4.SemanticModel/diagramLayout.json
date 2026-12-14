@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 151.33332824707031,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 890.35107944140009,
+            "y": 0
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "90dbe727-cf7e-4562-bb6a-c6d1a3b441bf",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 350.19627745737182,
+            "y": 100.00034066453327
+          },
+          "nodeIndex": "customer_analytic",
+          "nodeLineageTag": "0688d059-da1b-48bd-bffa-80422cf98534",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 461.35482283619046,
+            "y": 516.2078835155969
+          },
+          "nodeIndex": "dim_age_band",
+          "nodeLineageTag": "d3a30691-b735-40d2-ae59-08accd25e922",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 79,
+            "y": 43.810461716656619
+          },
+          "nodeIndex": "dim_bureau",
+          "nodeLineageTag": "1469db4b-a620-4bae-b368-886ee61f50a5",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.35107944140009,
+            "y": -50
+          },
+          "nodeIndex": "dim_occupation",
+          "nodeLineageTag": "09981c99-0398-4462-90b2-1be0838092e2",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 889.351064182611,
+            "y": 314.60394175779845
+          },
+          "nodeIndex": "dim_step",
+          "nodeLineageTag": "5bddad12-debb-4ca7-b3a1-c0de84fb5f66",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

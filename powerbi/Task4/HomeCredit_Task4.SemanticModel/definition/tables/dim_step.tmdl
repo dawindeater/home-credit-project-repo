@@ -1,0 +1,33 @@
+table dim_step
+	lineageTag: 5bddad12-debb-4ca7-b3a1-c0de84fb5f66
+
+	column BUOC
+		dataType: string
+		lineageTag: cbeec007-1a14-46ae-be55-da1c81fe5627
+		summarizeBy: none
+		sourceColumn: BUOC
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = User
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2cb40c67-6048-49a6-b8f6-89a85e252496
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = User
+
+	partition dim_step = m
+		mode: import
+		source =
+				let
+				    // các bước lồng nhau cho biểu đồ phễu rủi ro (bảng rời, không quan hệ)
+				    Source = #table(type table [BUOC = text, SortOrder = Int64.Type], {{"Tổng hồ sơ", 1}, {"Có lịch sử bureau", 2}, {"Có quá hạn bureau", 3}, {"Default trong nhóm quá hạn", 4}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

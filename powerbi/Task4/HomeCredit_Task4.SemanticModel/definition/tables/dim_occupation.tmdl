@@ -1,0 +1,32 @@
+table dim_occupation
+	lineageTag: 6771f34e-9c02-4223-bdb9-02f27fdefcfa
+
+	column OCCUPATION_TYPE
+		dataType: string
+		lineageTag: ae1dab8b-24ff-43ca-b111-7b2910178a6b
+		summarizeBy: none
+		sourceColumn: OCCUPATION_TYPE
+
+		annotation SummarizationSetBy = User
+
+	column OCC_GROUP
+		dataType: string
+		lineageTag: 7bdba942-6b70-41e5-98af-22934366afc9
+		summarizeBy: none
+		sourceColumn: OCC_GROUP
+
+		annotation SummarizationSetBy = User
+
+	partition dim_occupation = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectColumns(customer_analytic, {"OCCUPATION_TYPE"}),
+				    Distinct = Table.Distinct(Source),
+				    // tách "Not stated" khỏi nghề thật
+				    Grouped = Table.AddColumn(Distinct, "OCC_GROUP", each if [OCCUPATION_TYPE] = "Not stated" then "Not stated" else "Nghề thật", type text)
+				in
+				    Grouped
+
+	annotation PBI_ResultType = Table
+

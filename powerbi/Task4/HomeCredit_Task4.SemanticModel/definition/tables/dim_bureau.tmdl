@@ -1,0 +1,32 @@
+table dim_bureau
+	lineageTag: 1469db4b-a620-4bae-b368-886ee61f50a5
+
+	column FLAG_HAS_BUREAU
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9828c11f-735c-4214-9315-20f51a644728
+		summarizeBy: none
+		sourceColumn: FLAG_HAS_BUREAU
+
+		annotation SummarizationSetBy = User
+
+	column BUREAU_LABEL
+		dataType: string
+		lineageTag: 46f4754f-85cc-481e-bca1-4475943a2c09
+		summarizeBy: none
+		sourceColumn: BUREAU_LABEL
+		sortByColumn: FLAG_HAS_BUREAU
+
+		annotation SummarizationSetBy = User
+
+	partition dim_bureau = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [FLAG_HAS_BUREAU = Int64.Type, BUREAU_LABEL = text], {{0, "Không có bureau"}, {1, "Có bureau"}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

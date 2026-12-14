@@ -1,0 +1,12 @@
+relationship ba699769-d651-47e3-affc-61ffc5a04017
+	fromColumn: customer_analytic.AGE_BAND
+	toColumn: dim_age_band.AGE_BAND
+
+relationship a2f98d87-5bc6-4bdd-ac10-3481b055d634
+	fromColumn: customer_analytic.OCCUPATION_TYPE
+	toColumn: dim_occupation.OCCUPATION_TYPE
+
+relationship cfbc5ce8-7ff7-4bad-900c-cbb02c97d1da
+	fromColumn: customer_analytic.FLAG_HAS_BUREAU
+	toColumn: dim_bureau.FLAG_HAS_BUREAU
+

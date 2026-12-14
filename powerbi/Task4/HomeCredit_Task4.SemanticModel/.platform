@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "HomeCredit_Task4"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bbbefe75-cfe3-4b99-8328-0310b9625af6"
+  }
+}

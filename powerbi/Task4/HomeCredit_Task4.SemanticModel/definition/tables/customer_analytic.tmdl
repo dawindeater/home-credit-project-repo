@@ -1,0 +1,176 @@
+table customer_analytic
+	lineageTag: 0688d059-da1b-48bd-bffa-80422cf98534
+
+	column SK_ID_CURR
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dbeea112-f785-4048-a961-063d1df960d7
+		summarizeBy: none
+		sourceColumn: SK_ID_CURR
+
+		annotation SummarizationSetBy = User
+
+	column TARGET
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bf6ed7fc-5898-43ba-8c8b-5e002a840f39
+		summarizeBy: none
+		sourceColumn: TARGET
+
+		annotation SummarizationSetBy = User
+
+	column NAME_CONTRACT_TYPE
+		dataType: string
+		lineageTag: 82b85400-b485-4a0c-8a72-ea320608056a
+		summarizeBy: none
+		sourceColumn: NAME_CONTRACT_TYPE
+
+		annotation SummarizationSetBy = User
+
+	column CODE_GENDER
+		dataType: string
+		lineageTag: 3077b5fa-ba9e-4785-b97b-a775cd5bee99
+		summarizeBy: none
+		sourceColumn: CODE_GENDER
+
+		annotation SummarizationSetBy = User
+
+	column INCOME_TYPE_GROUP
+		dataType: string
+		lineageTag: 3789c0a8-db1f-4a70-9cc7-439af381610c
+		summarizeBy: none
+		sourceColumn: INCOME_TYPE_GROUP
+
+		annotation SummarizationSetBy = User
+
+	column EDUCATION_GROUP
+		dataType: string
+		lineageTag: e6b09239-e186-4588-864c-1e27a89f7266
+		summarizeBy: none
+		sourceColumn: EDUCATION_GROUP
+
+		annotation SummarizationSetBy = User
+
+	column OCCUPATION_TYPE
+		dataType: string
+		isHidden
+		lineageTag: b7f175f1-29d3-4ebb-a870-ac33be315754
+		summarizeBy: none
+		sourceColumn: OCCUPATION_TYPE
+
+		annotation SummarizationSetBy = User
+
+	column AGE_BAND
+		dataType: string
+		isHidden
+		lineageTag: 9b285828-e476-401c-a40b-1795942eaa9d
+		summarizeBy: none
+		sourceColumn: AGE_BAND
+
+		annotation SummarizationSetBy = User
+
+	column INCOME_BAND
+		dataType: string
+		lineageTag: 04901f57-1a76-44b0-b3fe-35229ebd7338
+		summarizeBy: none
+		sourceColumn: INCOME_BAND
+
+		annotation SummarizationSetBy = User
+
+	column CREDIT_INCOME_BAND
+		dataType: string
+		lineageTag: 69563c51-5eb9-471f-8655-83fb2ffd9a3f
+		summarizeBy: none
+		sourceColumn: CREDIT_INCOME_BAND
+
+		annotation SummarizationSetBy = User
+
+	column ANNUITY_INCOME_BAND
+		dataType: string
+		lineageTag: c6e6fec8-e8a4-4653-89b9-d4a78295ee45
+		summarizeBy: none
+		sourceColumn: ANNUITY_INCOME_BAND
+
+		annotation SummarizationSetBy = User
+
+	column FLAG_BUR_OVERDUE
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d7e130fd-fd93-4e71-a439-d29ac9629ebd
+		summarizeBy: none
+		sourceColumn: FLAG_BUR_OVERDUE
+
+		annotation SummarizationSetBy = User
+
+	column FLAG_HAS_BUREAU
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9d8359a9-a7de-49b3-bfad-91ee59e076f4
+		summarizeBy: none
+		sourceColumn: FLAG_HAS_BUREAU
+
+		annotation SummarizationSetBy = User
+
+	column FLAG_EVER_REFUSED
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2e6a8ce5-9af2-4368-b1e8-40f9cb3e7785
+		summarizeBy: none
+		sourceColumn: FLAG_EVER_REFUSED
+
+		annotation SummarizationSetBy = User
+
+	column BUREAU_OVERDUE_GROUP
+		dataType: string
+		lineageTag: e95380ba-583a-4bca-b12f-80de06feb73b
+		summarizeBy: none
+		sourceColumn: BUREAU_OVERDUE_GROUP
+
+		annotation SummarizationSetBy = User
+
+	column REFUSED_GROUP
+		dataType: string
+		lineageTag: 1fad3fc4-ff43-4822-806e-879342f1156c
+		summarizeBy: none
+		sourceColumn: REFUSED_GROUP
+
+		annotation SummarizationSetBy = User
+
+	column AGE_YEAR
+		dataType: int64
+		formatString: 0
+		lineageTag: 18601be4-6626-4be1-beef-0161c0bc9d29
+		summarizeBy: none
+		sourceColumn: AGE_YEAR
+
+		annotation SummarizationSetBy = User
+
+	partition customer_analytic = m
+		mode: import
+		source =
+				let
+				    // nguồn: SQL Server, database HomeCredit (đã kiểm tra ở Task 3)
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema = "dbo", Item = "customer_analytic"]}[Data],
+				    // chỉ giữ cột dùng cho 3 trang dashboard
+				    Selected = Table.SelectColumns(Data, {"SK_ID_CURR", "TARGET", "NAME_CONTRACT_TYPE", "CODE_GENDER", "INCOME_TYPE_GROUP", "EDUCATION_GROUP", "OCCUPATION_TYPE", "AGE", "AGE_BAND", "INCOME_BAND", "CREDIT_INCOME_BAND", "ANNUITY_INCOME_BAND", "FLAG_BUR_OVERDUE", "FLAG_HAS_BUREAU", "FLAG_EVER_REFUSED", "FLAG_HAS_PREV"}),
+				    // FLAG_* và *_COUNT đang là float trong SQL Server -> Whole Number
+				    Typed = Table.TransformColumnTypes(Selected, {{"SK_ID_CURR", Int64.Type}, {"TARGET", Int64.Type}, {"NAME_CONTRACT_TYPE", type text}, {"CODE_GENDER", type text}, {"INCOME_TYPE_GROUP", type text}, {"EDUCATION_GROUP", type text}, {"OCCUPATION_TYPE", type text}, {"AGE", type number}, {"AGE_BAND", type text}, {"INCOME_BAND", type text}, {"CREDIT_INCOME_BAND", type text}, {"ANNUITY_INCOME_BAND", type text}, {"FLAG_BUR_OVERDUE", Int64.Type}, {"FLAG_HAS_BUREAU", Int64.Type}, {"FLAG_EVER_REFUSED", Int64.Type}, {"FLAG_HAS_PREV", Int64.Type}}),
+				    Trimmed = Table.TransformColumns(Typed, {{"AGE_BAND", Text.Trim, type text}, {"OCCUPATION_TYPE", Text.Trim, type text}}),
+				    // nhãn cho trang Thẩm định
+				    AddBur = Table.AddColumn(Trimmed, "BUREAU_OVERDUE_GROUP", each if [FLAG_HAS_BUREAU] = 1 then (if [FLAG_BUR_OVERDUE] = 1 then "Có quá hạn" else "Không quá hạn") else "Không có bureau", type text),
+				    AddRef = Table.AddColumn(AddBur, "REFUSED_GROUP", each if [FLAG_HAS_PREV] = 1 then (if [FLAG_EVER_REFUSED] = 1 then "Từng bị từ chối" else "Chưa bị từ chối") else "Không có hồ sơ cũ", type text),
+				    // tuổi tròn năm cho biểu đồ đường
+				    AddAge = Table.AddColumn(AddRef, "AGE_YEAR", each Number.RoundDown([AGE]), Int64.Type),
+				    // bỏ cột chỉ dùng để tạo cột dẫn xuất
+				    Final = Table.RemoveColumns(AddAge, {"AGE", "FLAG_HAS_PREV"})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table
+

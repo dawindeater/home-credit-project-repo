@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["SqlServer","SqlDatabase","customer_analytic","dim_age_band","dim_occupation","dim_bureau","dim_step","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table customer_analytic
+ref table dim_age_band
+ref table dim_occupation
+ref table dim_bureau
+ref table _Measures
+ref table dim_step
+
+ref cultureInfo en-US
+

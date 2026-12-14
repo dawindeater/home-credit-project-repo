@@ -1,0 +1,10 @@
+expression SqlServer = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 91795659-c087-47c5-bc49-d3895b6b5fa5
+
+	annotation PBI_ResultType = Text
+
+expression SqlDatabase = "HomeCredit" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b9f890b8-1990-4491-8ae7-274b3b1027fd
+
+	annotation PBI_ResultType = Text
+

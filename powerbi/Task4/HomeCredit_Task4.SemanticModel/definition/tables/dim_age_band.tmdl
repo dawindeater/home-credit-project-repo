@@ -1,0 +1,33 @@
+table dim_age_band
+	lineageTag: d3a30691-b735-40d2-ae59-08accd25e922
+
+	column AGE_BAND
+		dataType: string
+		lineageTag: 241eecb3-334e-4c5d-a842-0b97fce20bdf
+		summarizeBy: none
+		sourceColumn: AGE_BAND
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = User
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2e021574-19e2-4938-b4c3-97e1eab6437d
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = User
+
+	partition dim_age_band = m
+		mode: import
+		source =
+				let
+				    // thứ tự tự nhiên của band tuổi
+				    Source = #table(type table [AGE_BAND = text, SortOrder = Int64.Type], {{"<=25", 1}, {"25-35", 2}, {"35-45", 3}, {"45-55", 4}, {">55", 5}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
